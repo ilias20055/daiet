@@ -1,0 +1,34 @@
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import Programs from './pages/Programs.jsx'
+import Recipes from './pages/Recipes.jsx'
+import BMI from './pages/BMI.jsx'
+import Testimonials from './pages/Testimonials.jsx'
+import Contact from './pages/Contact.jsx'
+
+function App() {
+  return (
+    <div className="min-h-dvh bg-black text-white selection:bg-green-500/30">
+      <div className="fixed inset-0 -z-10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_circle_at_20%_10%,rgba(34,197,94,0.08),transparent_60%),radial-gradient(700px_circle_at_80%_30%,rgba(34,197,94,0.06),transparent_60%),radial-gradient(600px_circle_at_50%_80%,rgba(34,197,94,0.05),transparent_60%)]"></div>
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black via-black/90 to-black"></div>
+      </div>
+      <Navbar />
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/programs" element={<Programs />} />
+          <Route path="/recipes" element={<Recipes />} />
+          <Route path="/bmi" element={<BMI />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+export default App
