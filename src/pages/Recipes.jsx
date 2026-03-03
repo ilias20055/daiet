@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import Modal from '../components/Modal.jsx'
 
+const IMG_BASE = `${import.meta.env.BASE_URL}images/`
+
 const all = [
   {
     id: 1,
     name: 'Grilled Chicken Bowl',
     category: 'High Protein',
-    img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}recipe-grilled-chicken-bowl.jpg`,
     calories: 520,
     protein: 45,
     details: 'Chicken breast, quinoa, avocado, greens, olive oil.',
@@ -16,7 +18,7 @@ const all = [
     id: 2,
     name: 'Keto Salmon Salad',
     category: 'Low Carb',
-    img: 'https://images.unsplash.com/photo-1473093226795-af9932fe5856?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}recipe-keto-salmon-salad.jpg`,
     calories: 430,
     protein: 32,
     details: 'Salmon, mixed greens, cucumber, feta, lemon vinaigrette.',
@@ -25,7 +27,7 @@ const all = [
     id: 3,
     name: 'Tofu Veggie Stir-fry',
     category: 'Vegan',
-    img: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}recipe-tofu-veggie-stir-fry.jpg`,
     calories: 410,
     protein: 24,
     details: 'Tofu, broccoli, bell peppers, tamari, sesame oil.',
@@ -34,7 +36,7 @@ const all = [
     id: 4,
     name: 'Egg White Omelette',
     category: 'High Protein',
-    img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}recipe-egg-white-omelette.jpg`,
     calories: 290,
     protein: 28,
     details: 'Egg whites, spinach, mushrooms, tomato, herbs.',
@@ -78,7 +80,7 @@ export default function Recipes() {
             className="group glass rounded-2xl overflow-hidden"
           >
             <div className="relative h-40 overflow-hidden">
-              <img src={r.img} alt={r.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img src={r.img} alt={r.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent"></div>
               <div className="absolute bottom-3 left-3 text-xs rounded-full bg-black/60 px-2 py-1">{r.category}</div>
             </div>
@@ -107,7 +109,7 @@ export default function Recipes() {
       >
         {selected && (
           <div>
-            <img src={selected.img} alt={selected.name} className="h-40 w-full rounded-xl object-cover" />
+            <img src={selected.img} alt={selected.name} loading="lazy" decoding="async" className="h-40 w-full rounded-xl object-cover" />
             <div className="mt-4 grid grid-cols-3 text-center text-sm">
               <div>
                 <div className="text-gray-400">Calories</div>

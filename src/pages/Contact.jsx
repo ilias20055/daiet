@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTheme } from '../hooks/useTheme.jsx'
 
 export default function Contact() {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
   const [errors, setErrors] = useState({})
@@ -32,40 +35,40 @@ export default function Contact() {
   return (
     <div className="max-w-2xl">
       <h1 className="text-3xl md:text-4xl font-extrabold">Contact</h1>
-      <p className="mt-2 text-gray-300">We will get back to you within 24 hours.</p>
+      <p className={`mt-2 ${isDark ? 'text-gray-300' : 'text-slate-600'}`}>We will get back to you within 24 hours.</p>
       <div className="mt-6 glass rounded-2xl p-6">
         <form onSubmit={handleSubmit} className="grid gap-4">
           <div>
-            <label className="text-sm text-gray-300">Name</label>
+            <label className={`text-sm ${isDark ? 'text-gray-300' : 'text-slate-600'}`}>Name</label>
             <input
               name="name"
               value={form.name}
               onChange={handleChange}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:ring-2 focus:ring-green-500/60"
+              className={`mt-1 w-full rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500/60 ${isDark ? 'border border-white/15 bg-white/5 placeholder:text-slate-400' : 'border border-slate-300 bg-white/90 text-slate-900 placeholder:text-slate-400'}`}
               placeholder="Your name"
             />
             {errors.name && <div className="mt-1 text-sm text-red-400">{errors.name}</div>}
           </div>
           <div>
-            <label className="text-sm text-gray-300">Email</label>
+            <label className={`text-sm ${isDark ? 'text-gray-300' : 'text-slate-600'}`}>Email</label>
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={handleChange}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:ring-2 focus:ring-green-500/60"
+              className={`mt-1 w-full rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500/60 ${isDark ? 'border border-white/15 bg-white/5 placeholder:text-slate-400' : 'border border-slate-300 bg-white/90 text-slate-900 placeholder:text-slate-400'}`}
               placeholder="you@example.com"
             />
             {errors.email && <div className="mt-1 text-sm text-red-400">{errors.email}</div>}
           </div>
           <div>
-            <label className="text-sm text-gray-300">Message</label>
+            <label className={`text-sm ${isDark ? 'text-gray-300' : 'text-slate-600'}`}>Message</label>
             <textarea
               name="message"
               rows="5"
               value={form.message}
               onChange={handleChange}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:ring-2 focus:ring-green-500/60"
+              className={`mt-1 w-full rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500/60 ${isDark ? 'border border-white/15 bg-white/5 placeholder:text-slate-400' : 'border border-slate-300 bg-white/90 text-slate-900 placeholder:text-slate-400'}`}
               placeholder="Tell us about your goals"
             />
             {errors.message && <div className="mt-1 text-sm text-red-400">{errors.message}</div>}

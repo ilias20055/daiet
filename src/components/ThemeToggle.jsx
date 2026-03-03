@@ -3,13 +3,14 @@ import { useTheme } from '../hooks/useTheme.jsx'
 
 export default function ThemeToggle() {
   const { theme, toggle } = useTheme()
+  const isDark = theme === 'dark'
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
   return (
     <button
       onClick={toggle}
-      className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-gray-200 hover:bg-white/10"
+      className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 ${isDark ? 'border border-white/15 text-gray-200 hover:bg-white/10' : 'border border-slate-300 text-slate-700 hover:bg-slate-100'}`}
       aria-label="Toggle dark mode"
     >
       {mounted && theme === 'dark' ? (

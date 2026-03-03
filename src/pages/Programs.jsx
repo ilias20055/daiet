@@ -1,28 +1,30 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
+const IMG_BASE = `${import.meta.env.BASE_URL}images/`
+
 const data = [
   {
     name: 'Fat Loss Pro',
-    img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}program-fat-loss.jpg`,
     desc: 'Accelerated fat loss with structured training and nutrition.',
     price: 49,
   },
   {
     name: 'Muscle Builder X',
-    img: 'https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}program-muscle-builder.jpg`,
     desc: 'Hypertrophy-focused program for lean mass gains.',
     price: 59,
   },
   {
     name: 'Keto Advanced Plan',
-    img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}program-keto.jpg`,
     desc: 'Ketogenic approach to burn fat and boost energy.',
     price: 39,
   },
   {
     name: 'Custom Coaching',
-    img: 'https://images.unsplash.com/photo-1549068106-b024baf5062d?q=80&w=1200&auto=format&fit=crop',
+    img: `${IMG_BASE}program-custom-coaching.jpg`,
     desc: '1:1 bespoke training and nutrition with coaching.',
     price: 99,
   },
@@ -43,7 +45,7 @@ export default function Programs() {
             className="group glass rounded-2xl overflow-hidden"
           >
             <div className="relative h-44 overflow-hidden">
-              <img src={p.img} alt={p.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img src={p.img} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent"></div>
             </div>
             <div className="p-5">

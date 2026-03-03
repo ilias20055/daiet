@@ -1,14 +1,15 @@
 import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle.jsx'
+import { useTheme } from '../hooks/useTheme.jsx'
 
-function NavItem({ to, label, onClick }) {
+function NavItem({ to, label, onClick, isDark }) {
   return (
     <NavLink
       to={to}
       onClick={onClick}
       className={({ isActive }) =>
-        `px-3 py-2 rounded-lg transition-colors ${isActive ? 'text-green-500' : 'text-gray-300 hover:text-white'}`
+        `px-3 py-2 rounded-lg transition-colors ${isActive ? 'text-green-500' : isDark ? 'text-gray-300 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`
       }
     >
       {label}
@@ -18,7 +19,8 @@ function NavItem({ to, label, onClick }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const location = useLocation()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const links = [
     { to: '/', label: 'Home' },
     { to: '/programs', label: 'Programs' },
@@ -31,7 +33,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mt-4 rounded-2xl border border-white/10 bg-black/40 backdrop-blur-xl">
+        <div className={`mt-4 rounded-2xl backdrop-blur-xl ${isDark ? 'border border-white/10 bg-black/40' : 'border border-slate-300/60 bg-white/70 shadow-sm'}`}>
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
             <Link to="/" className="flex items-center gap-2">
               <div className="h-9 w-9 rounded-xl bg-linear-to-br from-green-500 to-green-600 shadow-[0_0_25px_rgba(34,197,94,0.35)]"></div>
@@ -39,7 +41,7 @@ export default function Navbar() {
             </Link>
             <nav className="hidden md:flex items-center gap-1">
               {links.map((l) => (
-                <NavItem key={l.to} to={l.to} label={l.label} />
+                <NavItem key={l.to} to={l.to} label={l.label} isDark={isDark} />
               ))}
             </nav>
             <div className="flex items-center gap-2">
@@ -48,7 +50,7 @@ export default function Navbar() {
                 Start Now
               </Link>
               <button
-                className="md:hidden inline-flex items-center justify-center rounded-xl border border-white/15 p-2 text-gray-200 hover:bg-white/10"
+                className={`md:hidden inline-flex items-center justify-center rounded-xl p-2 ${isDark ? 'border border-white/15 text-gray-200 hover:bg-white/10' : 'border border-slate-300 text-slate-700 hover:bg-slate-100'}`}
                 onClick={() => setOpen((o) => !o)}
                 aria-label="Toggle menu"
               >
@@ -66,6 +68,7 @@ export default function Navbar() {
                     key={l.to}
                     to={l.to}
                     label={l.label}
+                    isDark={isDark}
                     onClick={() => {
                       setOpen(false)
                     }}

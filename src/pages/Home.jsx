@@ -37,9 +37,7 @@ export default function Home() {
     <div className="space-y-20">
       <section className="relative">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          initial={false}
           className="mx-auto max-w-4xl text-center"
         >
           <div className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-gray-300">

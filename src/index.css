@@ -21,6 +21,27 @@ body {
   color: rgb(243 244 246);
 }
 
+/* Light-mode overrides for hardcoded dark-theme utility classes used across pages */
+html:not(.dark) .text-white {
+  color: rgb(15 23 42);
+}
+
+html:not(.dark) .text-gray-200 {
+  color: rgb(51 65 85);
+}
+
+html:not(.dark) .text-gray-300 {
+  color: rgb(71 85 105);
+}
+
+html:not(.dark) .text-gray-400 {
+  color: rgb(100 116 139);
+}
+
+html:not(.dark) .hover\:text-white:hover {
+  color: rgb(15 23 42);
+}
+
 .scroll-smooth, html {
   scroll-behavior: smooth;
 }
@@ -57,12 +78,22 @@ body {
   border-radius: 0.75rem;
   padding: 0.75rem 1.25rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
-  background: transparent;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  color: rgb(15 23 42);
+  background: rgba(255, 255, 255, 0.5);
   transition: background-color 150ms ease;
 }
 
 .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dark .btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  background: transparent;
+}
+
+.dark .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.1);
 }
